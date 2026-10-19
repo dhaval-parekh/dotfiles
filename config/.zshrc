@@ -139,8 +139,6 @@ export TOOLS_SSH_ID_FILE="$HOME/.ssh/id_rsa"
 export SQL_HOST=$(ipconfig getifaddr en0)
 export SHELL_PIPE=1
 
-# nvm use
-
 
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
@@ -150,4 +148,21 @@ if [ -f '/Users/dhavalparekh/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/dh
 # The next line enables shell command completion for gcloud.
 if [ -f '/Users/dhavalparekh/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/dhavalparekh/google-cloud-sdk/completion.zsh.inc'; fi
 
+export GPG_TTY=$(tty)
 
+# Java
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+export CPPFLAGS="-I/opt/homebrew/opt/openjdk/include"
+
+export PATH="/opt/homebrew/opt/mariadb@10.6/bin:$PATH"
+export PATH="/opt/homebrew/opt/mysql@8.4/bin:$PATH"
+
+export PATH="/Users/dhavalparekh/.local/bin:$PATH"
+
+# Docker
+export PATH="/usr/local/bin/docker:$PATH"
+
+# libpq for Postgrey
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+
+TERMINUS_ALLOW_UNSUPPORTED_NEWER_PHP=1
