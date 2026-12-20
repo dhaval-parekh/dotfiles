@@ -7,17 +7,12 @@ mkdir -p ~/migration/home
 cd ~/migration
 
 # what is worth reinstalling?
-brew leaves      		> brew-list.txt    # all top-level brew installs
-brew list --cask 		> cask-list.txt
+brew bundle dump --force --file ~/migration/Brewfile   # all brew, cask and mas installs
 npm list -g --depth=0 	> npm-g-list.txt
 
 
-# let's hold on to these
-
-cp ~/.secrets ~/migration/home
-
-cp -R ~/.ssh ~/migration/home
-cp -R ~/.gnupg ~/migration/home
+# The SSH keys and the GPG keys do not go into ~/migration as plain files.
+# Run scripts/secrets-backup.sh. It encrypts them and uploads them to GitHub.
 
 cp /Library/Preferences/SystemConfiguration/com.apple.airport.preferences.plist ~/migration  # wifi
 

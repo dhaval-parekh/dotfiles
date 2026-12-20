@@ -2,7 +2,7 @@
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-export ZSH="/Users/dhavalparekh/.oh-my-zsh"
+export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -99,42 +99,17 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-export PATH="/opt/homebrew/bin/brew:/usr/local/sbin:$PATH"
 export PATH="$PATH:$HOME/.composer/vendor/bin"
-#export PATH="/usr/local/opt/mysql@5.7/bin:$PATH" # For valet plus
-export PATH="$PATH:$HOME/Library/Python/3.8/bin"
-#export PATH="$PATH:/usr/local/bin/python3.10"
-export PATH="/usr/local/Cellar/mariadb/10.11.2/bin/mariadb:$PATH"
-
-export WP_TESTS_DIR="/Users/dhavalparekh/work/wordpress-trunk/tests/phpunit"
 
 # Reference: https://wp-cli.org/#tab-completions
 autoload bashcompinit
 bashcompinit
-# source "$HOME/wp-completion.bash"
 
 export NVM_DIR="$HOME/.nvm"
   [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
   [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 
-export PATH="/usr/local/opt/php@8.2/bin:$PATH"
-export PATH="/usr/local/opt/php@8.2/sbin:$PATH"
-export LDFLAGS="-L/usr/local/opt/php@8.2/lib"
-export CPPFLAGS="-I/usr/local/opt/php@8.2/include"
-
-#export PATH="/usr/local/opt/php@8.0/bin:$PATH"
-#export PATH="/usr/local/opt/php@8.0/sbin:$PATH"
-#export LDFLAGS="-L/usr/local/opt/php@8.0/lib"
-#export CPPFLAGS="-I/usr/local/opt/php@8.0/include"
-
-#export PATH="/usr/local/opt/php@7.4/bin:$PATH"
-#export PATH="/usr/local/opt/php@7.4/sbin:$PATH"
-#export LDFLAGS="-L/usr/local/opt/php@7.4/lib"
-#export CPPFLAGS="-I/usr/local/opt/php@7.4/include"
-
-
-export THL_DEFAULT_PROJECTS_DIRECTORY="$HOME/www/Travelopia"
 export TOOLS_SSH_ID_FILE="$HOME/.ssh/id_rsa"
 export SQL_HOST=$(ipconfig getifaddr en0)
 export SHELL_PIPE=1
@@ -143,10 +118,10 @@ export SHELL_PIPE=1
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/dhavalparekh/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/dhavalparekh/google-cloud-sdk/path.zsh.inc'; fi
+if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/google-cloud-sdk/path.zsh.inc"; fi
 
 # The next line enables shell command completion for gcloud.
-if [ -f '/Users/dhavalparekh/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/dhavalparekh/google-cloud-sdk/completion.zsh.inc'; fi
+if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
 
 export GPG_TTY=$(tty)
 
@@ -154,15 +129,9 @@ export GPG_TTY=$(tty)
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 export CPPFLAGS="-I/opt/homebrew/opt/openjdk/include"
 
-export PATH="/opt/homebrew/opt/mariadb@10.6/bin:$PATH"
-export PATH="/opt/homebrew/opt/mysql@8.4/bin:$PATH"
-
-export PATH="/Users/dhavalparekh/.local/bin:$PATH"
-
-# Docker
-export PATH="/usr/local/bin/docker:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # libpq for Postgrey
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
-TERMINUS_ALLOW_UNSUPPORTED_NEWER_PHP=1
+export TERMINUS_ALLOW_UNSUPPORTED_NEWER_PHP=1
