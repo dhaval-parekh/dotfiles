@@ -2,6 +2,9 @@
 ## Shared code for secrets-backup.sh and secrets-restore.sh.
 ## Do not run this file. The two scripts load it.
 
+## Set DOTFILES_SECRETS_OWNER to use a GitHub account or organization
+## that is not the account of the current "gh" login.
+SECRETS_REPO_OWNER="${DOTFILES_SECRETS_OWNER:-}"
 SECRETS_REPO_NAME="${DOTFILES_SECRETS_REPO:-dotfiles-secrets}"
 SECRETS_FILE="secrets.tar.gz.gpg"
 SSH_DIR="${SSH_DIR:-$HOME/.ssh}"
@@ -62,7 +65,9 @@ download_archive() {
 
 ## Prints "owner/name" of the private repository for the backup.
 secrets_repo() {
-    local owner
-    owner="$(gh api user --jq .login)" || die "GitHub login failed. Run: gh auth login"
+    local owner="$SECRETS_REPO_OWNER"
+    if [ -z "$owner" ]; then
+        owner="$(gh api user --jq .login)" || die "GitHub login failed. Run: gh auth login"
+    fi
     echo "$owner/$SECRETS_REPO_NAME"
 }

@@ -147,6 +147,16 @@ Rules for the passphrase:
 Old versions of the file stay in the history of `dotfiles-secrets`.
 If a key or the passphrase leaks, replace the key. A new backup does not remove the old one.
 
+The scripts use the repository `dotfiles-secrets` of the account that is signed in to `gh`.
+Two variables change that. Both scripts read them:
+
+```
+DOTFILES_SECRETS_OWNER=other-account DOTFILES_SECRETS_REPO=other-name bash scripts/secrets-restore.sh
+```
+
+Use `DOTFILES_SECRETS_OWNER` when `gh` is signed in to a different account, for example a work account.
+That account needs access to the repository.
+
 Both scripts accept `--local <file>`. With it, they write or read a local file and do not use GitHub.
 
 ## AI coding agents
