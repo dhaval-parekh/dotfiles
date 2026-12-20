@@ -37,6 +37,13 @@ if ! command -v agy &> /dev/null && [ ! -x "$HOME/.local/bin/agy" ]; then
 fi
 
 ##################################################################################################
+## graphify. The rules in config/claude/CLAUDE.md name this tool.
+if command -v pipx &> /dev/null && ! command -v graphify &> /dev/null; then
+    echo "-- Installing graphify..."
+    pipx install graphifyy
+fi
+
+##################################################################################################
 ## Each agent keeps its token on the machine. The repository does not store tokens.
 cat << 'EOF'
 

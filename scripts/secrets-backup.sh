@@ -35,6 +35,7 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 mkdir -p "$WORK_DIR/stage/gnupg"
 if [ -n "$(gpg --list-secret-keys --with-colons 2> /dev/null)" ]; then
     echo "-- Exporting the GPG secret keys..."
+    echo "   A GPG dialog can open now. It wants the passphrase of the GPG key, not the backup passphrase."
     gpg --armor --export-secret-keys > "$WORK_DIR/stage/gnupg/secret-keys.asc"
     gpg --export-ownertrust > "$WORK_DIR/stage/gnupg/ownertrust.txt"
 else
@@ -43,6 +44,7 @@ fi
 
 ##################################################################################################
 ## Encrypt. The plain archive goes through a pipe and never touches the disk.
+echo "-- Choose or enter the backup passphrase. It protects the whole archive."
 read_passphrase confirm
 
 ARCHIVE="$WORK_DIR/$SECRETS_FILE"
@@ -91,6 +93,11 @@ echo "-- Uploading to $REPO..."
 printf '{"message":"Update secrets backup %s","content":"%s"%s}' \
     "$(date +%Y-%m-%d)" "$(base64 < "$ARCHIVE" | tr -d '\n')" "$SHA_FIELD" \
     | gh api --method PUT "repos/$REPO/contents/$SECRETS_FILE" --input - > /dev/null
+
+## Download the file again and compare it with the local archive.
+download_archive "$REPO" "$WORK_DIR/downloaded" || die "The upload check failed. The download did not work."
+cmp -s "$ARCHIVE" "$WORK_DIR/downloaded" || die "The upload check failed. The file on GitHub is different."
+echo "-- Upload check passed. The file on GitHub matches the local archive."
 
 echo "Done. Encrypted archive: https://github.com/$REPO/blob/HEAD/$SECRETS_FILE"
 echo "Keep the passphrase outside this machine. Nobody can recover it."

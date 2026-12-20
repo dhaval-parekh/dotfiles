@@ -33,6 +33,7 @@ brew "ruby"
 ## WordPress and hosting.
 brew "wp-cli"
 brew "mysql"
+brew "libpq"
 brew "pantheon-systems/external/terminus"
 
 ## Media.

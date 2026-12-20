@@ -34,7 +34,7 @@ else
     require_command gh gh
     REPO="$(secrets_repo)"
     echo "-- Downloading from $REPO..."
-    gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$SECRETS_FILE" > "$ARCHIVE" \
+    download_archive "$REPO" "$ARCHIVE" \
         || die "The download failed. Check that $REPO holds $SECRETS_FILE."
 fi
 

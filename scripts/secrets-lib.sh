@@ -55,6 +55,11 @@ decrypt_from() {
         --no-symkey-cache --decrypt "$1" 3< <(printf '%s\n' "$PASSPHRASE")
 }
 
+## Downloads the encrypted archive from the repository $1 to the file $2.
+download_archive() {
+    gh api -H "Accept: application/vnd.github.raw" "repos/$1/contents/$SECRETS_FILE" > "$2"
+}
+
 ## Prints "owner/name" of the private repository for the backup.
 secrets_repo() {
     local owner
