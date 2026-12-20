@@ -1,22 +1,65 @@
 # Dhaval's Dotfiles
 
-These files set up a new Mac. No step needs an SSH key.
+These files set up a new Mac. No step needs an SSH key or an iCloud login.
 
-### Setup on a fresh machine
+## Part 1: Before you leave the old Mac
 
-1. Sign in to the App Store. The Brewfile installs Xcode from it.
-2. Clone the repository over HTTPS.
-3. Run the setup script.
+Do these steps while the old Mac still works.
 
-```
-git clone https://github.com/dhaval-parekh/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-bash ./setup.sh
-```
+1. Update the encrypted backup of the SSH keys and the GPG keys.
 
-The setup script does these steps in order:
+   ```
+   bash ~/dotfiles/scripts/secrets-backup.sh
+   ```
 
-1. It installs the Xcode Command Line Tools.
+2. Make sure that the backup passphrase is in a place outside the Mac.
+3. Push every local change in `~/dotfiles` to GitHub.
+4. Optional: save the lists of installed packages to `~/migration`.
+
+   ```
+   bash ~/dotfiles/scripts/backup.sh
+   ```
+
+## Part 2: Set up the new Mac
+
+1. Complete the macOS setup assistant.
+2. Open the App Store and sign in. The `Brewfile` installs Xcode from the App Store.
+3. Open Terminal and install the Xcode Command Line Tools. They provide `git`.
+
+   ```
+   xcode-select --install
+   ```
+
+4. Wait until the installer shows that it is complete.
+5. Clone this repository over HTTPS.
+
+   ```
+   git clone https://github.com/dhaval-parekh/dotfiles.git ~/dotfiles
+   ```
+
+6. Run the setup script.
+
+   ```
+   cd ~/dotfiles
+   bash ./setup.sh
+   ```
+
+7. Answer the prompts of the setup script. The table below shows each prompt.
+8. Restart the Mac.
+
+### Prompts of the setup script
+
+| Prompt | Answer |
+| --- | --- |
+| Password for Homebrew | The login password of the Mac. |
+| GitHub sign-in | Press Enter. The browser opens. Type the code from the terminal. |
+| `Restore the SSH keys and the GPG keys from GitHub? [y/N]` | Type `y`. |
+| `Backup passphrase:` | The backup passphrase from Part 1. |
+| Password for the macOS preferences | The login password of the Mac. |
+
+### What the setup script does
+
+1. It installs the Xcode Command Line Tools, if they are missing.
 2. It installs Homebrew and every package in the `Brewfile`.
 3. It signs in to GitHub over HTTPS with `gh auth login`.
 4. It restores the SSH keys and the GPG keys from the private repository `dotfiles-secrets`.
@@ -26,7 +69,35 @@ The setup script does these steps in order:
 8. It installs Node, the global npm tools and the AI coding agents.
 9. It sets the macOS preferences.
 
-### SSH keys and GPG keys
+You can run the setup script again. It does not install a package twice and it does not replace a key.
+
+## Part 3: After the setup
+
+1. Check that the SSH key works with GitHub.
+
+   ```
+   ssh -T git@github.com
+   ```
+
+2. Start each AI coding agent once and follow its sign-in prompt: `claude`, `codex`, `copilot`, `agy`.
+3. Sign in to the hosting tools: `gcloud`, `terminus` and `vip`.
+4. Open Docker Desktop once and accept its terms.
+5. Install these apps by hand. Homebrew does not provide them: Keynote, Kindle, Toggl Track, FileZilla.
+
+## Run one step only
+
+Each script works alone. Use this table when only one part needs a new run.
+
+| Task | Command |
+| --- | --- |
+| Install or update the packages | `bash scripts/brew.sh` |
+| Link the config files | `bash scripts/link.sh` |
+| Install Node and the AI coding agents | `bash scripts/agents.sh` |
+| Set the macOS preferences | `bash scripts/osx.sh` |
+| Make or update the backup of the keys | `bash scripts/secrets-backup.sh` |
+| Restore the keys | `bash scripts/secrets-restore.sh` |
+
+## SSH keys and GPG keys
 
 The private repository `dotfiles-secrets` holds one encrypted file, `secrets.tar.gz.gpg`.
 The file holds `~/.ssh` and the GPG secret keys.
@@ -39,8 +110,12 @@ The plain keys never leave the machine.
 bash scripts/secrets-backup.sh
 ```
 
-The script asks for the backup passphrase, checks that the passphrase opens the file, then uploads the file.
+The script asks for the backup passphrase and checks that the passphrase opens the file.
+Then the script uploads the file, downloads it again and compares the two copies.
 The script creates the private repository on the first run.
+
+A GPG dialog can open before the passphrase prompt.
+The dialog wants the passphrase of the GPG key, not the backup passphrase.
 
 **Restore on a new Mac.** The setup script does this in step 4. To do it by hand:
 
@@ -51,6 +126,17 @@ bash scripts/secrets-restore.sh
 ```
 
 The restore script stops if a file in `~/.ssh` has different content. It never replaces a key.
+
+**Test the backup.** This command restores into temporary directories and changes no real key:
+
+```
+mkdir -m 700 /tmp/gpgtest
+SSH_DIR=/tmp/sshtest GNUPGHOME=/tmp/gpgtest bash scripts/secrets-restore.sh
+diff -r ~/.ssh /tmp/sshtest
+rm -rf /tmp/sshtest /tmp/gpgtest
+```
+
+The `diff` command shows only `agent` and `known_hosts.old`. The backup does not include them.
 
 Rules for the passphrase:
 
@@ -63,7 +149,7 @@ If a key or the passphrase leaks, replace the key. A new backup does not remove 
 
 Both scripts accept `--local <file>`. With it, they write or read a local file and do not use GitHub.
 
-### AI coding agents
+## AI coding agents
 
 | Agent | Installed by |
 | --- | --- |
@@ -74,9 +160,15 @@ Both scripts accept `--local <file>`. With it, they write or read a local file a
 | Antigravity CLI (`agy`) | `scripts/agents.sh` |
 
 Each agent keeps its token on the machine. This repository is public and stores no token.
-Sign in to each agent once after the setup.
 
-### Structure
+## Keep the repository up to date
+
+- To add a package, add a line to the `Brewfile`, then run `brew bundle --file ~/dotfiles/Brewfile`.
+- To add a shell setting, edit `config/.zshrc`. The file `~/.zshrc` is a link to it.
+- To change the rules for Claude Code, edit `config/claude/CLAUDE.md`. The file `~/.claude/CLAUDE.md` is a link to it.
+- After a change to a key, run `bash scripts/secrets-backup.sh`.
+
+## Structure
 
 ```
 	- Brewfile        -- All Homebrew packages, casks and App Store apps.
